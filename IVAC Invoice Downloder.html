@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>IVAC Invoice Downloader</title>
+    <style>
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            width: 400px;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+        }
+
+        h2 {
+            margin-bottom: 25px;
+            color: #333;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+            margin-top: 5px;
+            margin-bottom: 15px;
+            transition: 0.3s;
+        }
+
+        input[type="text"]:focus {
+            border-color: #667eea;
+            outline: none;
+            box-shadow: 0 0 8px rgba(102,126,234,0.5);
+        }
+
+        small {
+            display: block;
+            margin-bottom: 10px;
+            color: #666;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            opacity: 0.9;
+            transform: scale(1.03);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1><a href="https://www.facebook.com/travels.anabia">Anabia Travels</a></h1>
+
+    <!-- Hidden Base URL -->
+    <input type="hidden" id="baseUrl" 
+        value="https://api.ivacbd.com/iams/api/v1/invoice/download?txrId=">
+
+    <!-- User Input -->
+    <label>Type Your transaction ID Or reservation ID</label>
+    <small>Example - 88d1ffae-9b78-44de-998d-78d5394c34bb</small>
+    <input type="text" id="userId" placeholder="Enter your Invoice ID here">
+
+    <button onclick="visitUrl()">Download Invoice</button>
+    
+    <h2>Manners and politeness will never become old-fashioned</h2>
+</div>
+
+<script>
+    function visitUrl() {
+        var baseUrl = document.getElementById("baseUrl").value;
+        var userId = document.getElementById("userId").value.trim();
+
+        if(userId === "") {
+            alert("Please enter tran_id or reservationId");
+            return;
+        }
+
+        var finalUrl = baseUrl + userId;
+        window.location.href = finalUrl;
+    }
+</script>
+
+</body>
+</html>
